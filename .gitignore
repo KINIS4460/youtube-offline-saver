@@ -1,0 +1,19 @@
+# 빌드 결과물
+build/
+.gradle/
+.kotlin/
+*.apk
+*.aab
+
+# 내 PC 경로 / 서명 키 (절대 올리지 않음)
+local.properties
+keystore.properties
+keystore/
+*.jks
+*.keystore
+
+# 에디터
+.idea/
+*.iml
+.DS_Store
+captures/
