@@ -1,27 +1,158 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- 세로: 위에 영상, 아래에 정보와 다음 영상 / 가로: 영상만 꽉 차게 -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#000000">
+    android:background="?android:attr/colorBackground"
+    android:orientation="vertical">
 
-    <androidx.media3.ui.PlayerView
-        android:id="@+id/playerView"
+    <View
+        android:id="@+id/statusStrip"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        app:show_next_button="true"
-        app:show_previous_button="true"
-        app:show_shuffle_button="false" />
+        android:layout_height="0dp"
+        android:background="#000000" />
 
-    <TextView
-        android:id="@+id/playerTitle"
+    <FrameLayout
+        android:id="@+id/playerBox"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_gravity="top"
-        android:background="#66000000"
-        android:ellipsize="end"
-        android:maxLines="1"
-        android:padding="12dp"
-        android:textColor="#FFFFFF"
-        android:textSize="15sp" />
-</FrameLayout>
+        android:layout_height="230dp"
+        android:background="#000000">
+
+        <androidx.media3.ui.PlayerView
+            android:id="@+id/playerView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            app:artwork_display_mode="off"
+            app:played_color="@color/brand"
+            app:scrubber_color="@color/brand"
+            app:show_buffering="when_playing"
+            app:show_next_button="true"
+            app:show_previous_button="true"
+            app:show_shuffle_button="false"
+            app:show_subtitle_button="false"
+            app:show_timeout="3000" />
+
+        <!-- 두 번 톡톡 = 10초 이동 -->
+        <TextView
+            android:id="@+id/seekLeft"
+            style="@style/SeekHint"
+            android:layout_gravity="center_vertical|start" />
+
+        <TextView
+            android:id="@+id/seekRight"
+            style="@style/SeekHint"
+            android:layout_gravity="center_vertical|end" />
+
+        <!-- 길게 누르는 동안 2배속, 화면 채우기 안내 -->
+        <TextView
+            android:id="@+id/topHint"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top|center_horizontal"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/pill_bg"
+            android:paddingStart="14dp"
+            android:paddingTop="6dp"
+            android:paddingEnd="14dp"
+            android:paddingBottom="6dp"
+            android:textColor="#FFFFFF"
+            android:textSize="14sp"
+            android:visibility="gone" />
+
+        <!-- 끝까지 봤을 때 -->
+        <LinearLayout
+            android:id="@+id/endCard"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="#CC000000"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="다 봤어요"
+                android:textColor="#FFFFFF"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:orientation="horizontal">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/endReplay"
+                    style="@style/EndButton"
+                    android:text="다시 보기" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/endDelete"
+                    style="@style/EndButton"
+                    android:text="삭제" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/endNext"
+                    style="@style/EndButton"
+                    android:text="다음 영상"
+                    app:backgroundTint="@color/brand" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- 컨트롤과 같이 나타나는 위쪽 줄 -->
+        <LinearLayout
+            android:id="@+id/topBar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top"
+            android:background="@drawable/shade_top"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:visibility="gone">
+
+            <ImageButton
+                android:id="@+id/btnBack"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="뒤로"
+                android:src="@drawable/ic_down"
+                app:tint="#FFFFFF" />
+
+            <TextView
+                android:id="@+id/topTitle"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:paddingStart="4dp"
+                android:paddingEnd="8dp"
+                android:textColor="#FFFFFF"
+                android:textSize="16sp" />
+
+            <ImageButton
+                android:id="@+id/btnPip"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="작은 창으로 보기"
+                android:src="@drawable/ic_pip"
+                app:tint="#FFFFFF" />
+        </LinearLayout>
+    </FrameLayout>
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/list"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:paddingBottom="16dp" />
+</LinearLayout>

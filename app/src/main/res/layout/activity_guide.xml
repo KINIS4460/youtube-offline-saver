@@ -1,0 +1,317 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 처음 켰을 때 나오는 안내. 세 장: 무엇을 하는 앱인지 → 이것만 정하기 → 시작하기 -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?android:attr/colorBackground"
+    android:orientation="vertical">
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnSkip"
+        style="@style/Widget.Material3.Button.TextButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="end"
+        android:layout_marginEnd="8dp"
+        android:text="건너뛰기"
+        android:textColor="?attr/colorOnSurfaceVariant" />
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <!-- 1. 무엇을 하는 앱인지 -->
+        <ScrollView
+            android:id="@+id/page1"
+            style="@style/GuidePage">
+
+            <LinearLayout style="@style/GuideBody">
+
+                <ImageView
+                    android:layout_width="84dp"
+                    android:layout_height="84dp"
+                    android:contentDescription="@null"
+                    android:src="@mipmap/ic_launcher" />
+
+                <TextView
+                    style="@style/GuideTitle"
+                    android:text="인터넷 없이\n유튜브 보기" />
+
+                <TextView
+                    style="@style/GuideSub"
+                    android:text="비행기나 배처럼 인터넷이 안 되는 곳에서 볼 영상을 미리 받아 두는 앱이에요." />
+
+                <LinearLayout style="@style/GuideStep">
+
+                    <TextView
+                        style="@style/GuideNumber"
+                        android:text="1" />
+
+                    <LinearLayout style="@style/GuideStepBody">
+
+                        <TextView
+                            style="@style/GuideStepTitle"
+                            android:text="고르기" />
+
+                        <TextView
+                            style="@style/GuideStepText"
+                            android:text="유튜브를 보듯이 영상을 열어요. 내 추천 영상을 한 번에 고를 수도 있어요." />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <LinearLayout style="@style/GuideStep">
+
+                    <TextView
+                        style="@style/GuideNumber"
+                        android:text="2" />
+
+                    <LinearLayout style="@style/GuideStepBody">
+
+                        <TextView
+                            style="@style/GuideStepTitle"
+                            android:text="받기" />
+
+                        <TextView
+                            style="@style/GuideStepText"
+                            android:text="[저장]만 누르면 돼요. 화면을 꺼도 계속 받고, 다 받으면 알려 줘요." />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <LinearLayout style="@style/GuideStep">
+
+                    <TextView
+                        style="@style/GuideNumber"
+                        android:text="3" />
+
+                    <LinearLayout style="@style/GuideStepBody">
+
+                        <TextView
+                            style="@style/GuideStepTitle"
+                            android:text="보기" />
+
+                        <TextView
+                            style="@style/GuideStepText"
+                            android:text="[저장한 영상]에서 인터넷 없이 봐요. 어디까지 봤는지 기억했다가 이어서 틀어 줘요." />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+        </ScrollView>
+
+        <!-- 2. 화질과 허용 -->
+        <ScrollView
+            android:id="@+id/page2"
+            style="@style/GuidePage"
+            android:visibility="gone">
+
+            <LinearLayout style="@style/GuideBody">
+
+                <TextView
+                    style="@style/GuideTitle"
+                    android:text="먼저 이것만\n정해 주세요" />
+
+                <TextView
+                    style="@style/GuideSub"
+                    android:text="잘 모르겠으면 그대로 두고 [다음]을 누르세요. 나중에 바꿀 수 있어요." />
+
+                <TextView
+                    style="@style/SectionTitle"
+                    android:text="화질" />
+
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/pick720"
+                    style="@style/GuideCard">
+
+                    <LinearLayout style="@style/GuideCardBody">
+
+                        <TextView
+                            style="@style/GuideStepTitle"
+                            android:text="보통 (추천)" />
+
+                        <TextView
+                            android:id="@+id/hint720"
+                            style="@style/GuideStepText" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/pick1080"
+                    style="@style/GuideCard">
+
+                    <LinearLayout style="@style/GuideCardBody">
+
+                        <TextView
+                            style="@style/GuideStepTitle"
+                            android:text="선명하게" />
+
+                        <TextView
+                            android:id="@+id/hint1080"
+                            style="@style/GuideStepText" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/pick2160"
+                    style="@style/GuideCard">
+
+                    <LinearLayout style="@style/GuideCardBody">
+
+                        <TextView
+                            style="@style/GuideStepTitle"
+                            android:text="가장 선명하게" />
+
+                        <TextView
+                            android:id="@+id/hint2160"
+                            style="@style/GuideStepText" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <TextView
+                    android:id="@+id/allowTitle"
+                    style="@style/SectionTitle"
+                    android:text="허용해 주면 좋아요" />
+
+                <LinearLayout
+                    android:id="@+id/rowBattery"
+                    style="@style/GuideAllow">
+
+                    <LinearLayout style="@style/GuideAllowBody">
+
+                        <TextView
+                            style="@style/GuideStepTitle"
+                            android:text="화면을 꺼도 계속 받기" />
+
+                        <TextView
+                            style="@style/GuideStepText"
+                            android:text="화면이 꺼져도 멈추지 않아요" />
+                    </LinearLayout>
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnBattery"
+                        style="@style/Widget.Material3.Button.TonalButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="허용" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/rowNotif"
+                    style="@style/GuideAllow">
+
+                    <LinearLayout style="@style/GuideAllowBody">
+
+                        <TextView
+                            style="@style/GuideStepTitle"
+                            android:text="다 받으면 알려 주기" />
+
+                        <TextView
+                            style="@style/GuideStepText"
+                            android:text="몇 개 받았는지도 보여 줘요" />
+                    </LinearLayout>
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnNotif"
+                        style="@style/Widget.Material3.Button.TonalButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="허용" />
+                </LinearLayout>
+            </LinearLayout>
+        </ScrollView>
+
+        <!-- 3. 시작하기 -->
+        <ScrollView
+            android:id="@+id/page3"
+            style="@style/GuidePage"
+            android:visibility="gone">
+
+            <LinearLayout style="@style/GuideBody">
+
+                <TextView
+                    style="@style/GuideTitle"
+                    android:text="어떻게\n시작할까요?" />
+
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/startBatch"
+                    style="@style/GuideCard"
+                    android:layout_marginTop="20dp"
+                    app:cardBackgroundColor="@color/brand"
+                    app:strokeColor="@color/brand">
+
+                    <LinearLayout style="@style/GuideCardBody">
+
+                        <TextView
+                            style="@style/GuideStepTitle"
+                            android:text="추천 영상 한 번에 받기"
+                            android:textColor="#FFFFFF" />
+
+                        <TextView
+                            style="@style/GuideStepText"
+                            android:text="유튜브에 로그인하면 내 취향에 맞는 영상을 10개부터 200개까지 알아서 골라 받아요."
+                            android:textColor="#E6FFFFFF" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/startBrowse"
+                    style="@style/GuideCard">
+
+                    <LinearLayout style="@style/GuideCardBody">
+
+                        <TextView
+                            style="@style/GuideStepTitle"
+                            android:text="보고 싶은 영상 찾아서 받기" />
+
+                        <TextView
+                            style="@style/GuideStepText"
+                            android:text="로그인하지 않아도 돼요. 영상을 열고 아래에 나오는 [저장]을 누르세요." />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <TextView
+                    style="@style/GuideSub"
+                    android:layout_marginTop="18dp"
+                    android:text="유튜브 앱에서 보던 영상은 [공유] → [유튜브 저장]을 눌러도 받을 수 있어요." />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnImport"
+                    style="@style/Widget.Material3.Button.TextButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="-12dp"
+                    android:text="전에 받은 영상 가져오기" />
+            </LinearLayout>
+        </ScrollView>
+    </FrameLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:minHeight="80dp"
+        android:orientation="horizontal"
+        android:paddingStart="24dp"
+        android:paddingTop="8dp"
+        android:paddingEnd="24dp"
+        android:paddingBottom="12dp">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnPrev"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:minHeight="56dp"
+            android:text="이전"
+            android:textColor="?attr/colorOnSurfaceVariant"
+            android:visibility="gone" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnNext"
+            style="@style/BigButton"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:text="다음 (1/3)" />
+    </LinearLayout>
+</LinearLayout>

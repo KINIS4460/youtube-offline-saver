@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 글자 없이도 알아볼 수 있는 두 개만 그림으로 두고, 나머지는 [⋮] 안에 글자로 -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:id="@+id/mSearch"
+        android:icon="@drawable/ic_search"
+        android:title="찾기"
+        app:showAsAction="always" />
+    <item
+        android:id="@+id/mHistory"
+        android:icon="@drawable/ic_history"
+        android:title="시청 기록"
+        app:showAsAction="always" />
+    <item
+        android:id="@+id/mSort"
+        android:title="순서 바꾸기"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/mSelect"
+        android:title="여러 개 고르기"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/mSettings"
+        android:title="보기 설정"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/mGuide"
+        android:title="사용법"
+        app:showAsAction="never" />
+</menu>

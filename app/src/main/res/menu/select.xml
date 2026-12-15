@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:id="@+id/sAll"
+        android:icon="@drawable/ic_select_all"
+        android:title="모두 선택"
+        app:showAsAction="always" />
+    <item
+        android:id="@+id/sDelete"
+        android:icon="@drawable/ic_delete"
+        android:title="삭제"
+        app:showAsAction="always" />
+    <item
+        android:id="@+id/sFavorite"
+        android:title="즐겨찾기에 넣기" />
+    <item
+        android:id="@+id/sDone"
+        android:title="다 본 걸로 표시" />
+    <item
+        android:id="@+id/sNew"
+        android:title="안 본 걸로 표시" />
+</menu>

@@ -6,4 +6,18 @@
     <color name="card_text">#FFFFFF</color>
     <color name="card_sub">#B3FFFFFF</color>
     <color name="icon_bg">#E53935</color>
+
+    <!-- 화면 바탕과 글자 (어두운 화면용은 values-night) -->
+    <color name="ui_surface">#FFFFFF</color>
+    <color name="ui_text">#0F0F0F</color>
+    <color name="ui_sub">#5F5F5F</color>
+    <color name="ui_variant">#F2F2F2</color>
+    <color name="ui_line">#CFCFCF</color>
+    <color name="ui_c0">#FFFFFF</color>
+    <color name="ui_c1">#FAFAFA</color>
+    <color name="ui_c2">#F5F5F5</color>
+    <color name="ui_c3">#EFEFEF</color>
+    <color name="ui_c4">#E8E8E8</color>
+    <color name="ui_tonal">#EFEFEF</color>
+    <color name="ui_tonal_text">#0F0F0F</color>
 </resources>

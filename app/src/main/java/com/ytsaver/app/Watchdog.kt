@@ -48,6 +48,17 @@ object Watchdog {
         }
     }
 
+    /** 와이파이(인터넷)에 연결되는 순간 이어서 받기 */
+    fun whenConnected(ctx: Context, wifi: Boolean) {
+        try {
+            val c = Constraints.Builder().setRequiredNetworkType(if (wifi) NetworkType.UNMETERED else NetworkType.CONNECTED).build()
+            val req = OneTimeWorkRequestBuilder<WatchdogWorker>().setConstraints(c).build()
+            WorkManager.getInstance(ctx).enqueueUniqueWork(ONCE, ExistingWorkPolicy.REPLACE, req)
+        } catch (e: Exception) {
+            Log.w("Watchdog", "whenConnected", e)
+        }
+    }
+
     fun cancel(ctx: Context) {
         try {
             WorkManager.getInstance(ctx).cancelUniqueWork(PERIODIC)
@@ -63,7 +74,7 @@ class WatchdogWorker(ctx: Context, params: WorkerParameters) : Worker(ctx, param
             Watchdog.cancel(ctx)
             return Result.success()
         }
-        if (!DownloadService.running) {
+        if (!DownloadService.running && !MediaSaver.lowSpace(ctx) && Net.waitReason(ctx) == null) {
             try {
                 DownloadManager.startService(ctx)
                 Log.i("Watchdog", "restarted download service")

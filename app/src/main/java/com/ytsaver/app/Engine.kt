@@ -21,7 +21,7 @@ object Engine {
 
     @Volatile var state = State.NOT_READY
         private set
-    @Volatile var message = "다운로드 엔진 준비 전"
+    @Volatile var message = "준비 전"
         private set
 
     private val mutex = Mutex()
@@ -49,13 +49,13 @@ object Engine {
 
     private fun initIfNeeded(ctx: Context) {
         if (initialized) return
-        set(State.PREPARING, "다운로드 엔진 준비 중… (처음 한 번은 조금 걸려요)")
+        set(State.PREPARING, "처음 한 번만 준비하고 있어요…")
         try {
             YoutubeDL.getInstance().init(ctx.applicationContext)
             FFmpeg.getInstance().init(ctx.applicationContext)
             initialized = true
         } catch (e: Exception) {
-            set(State.FAILED, "엔진 준비 실패: ${e.message}")
+            set(State.FAILED, "준비하지 못했어요: ${e.message}")
             throw e
         }
     }
@@ -67,19 +67,19 @@ object Engine {
         if (System.currentTimeMillis() - prefs.lastEngineUpdate > UPDATE_INTERVAL) {
             doUpdate(ctx)
         }
-        if (state != State.READY) set(State.READY, "엔진 준비됨 · yt-dlp ${version(ctx)}")
+        if (state != State.READY) set(State.READY, "최신 상태예요 · yt-dlp ${version(ctx)}")
     }
 
     /** "엔진 업데이트" 버튼 */
     suspend fun forceUpdate(ctx: Context): String = mutex.withLock {
         initIfNeeded(ctx)
         val r = doUpdate(ctx)
-        set(State.READY, "엔진 준비됨 · yt-dlp ${version(ctx)}")
+        set(State.READY, "최신 상태예요 · yt-dlp ${version(ctx)}")
         r
     }
 
     private fun doUpdate(ctx: Context): String {
-        set(State.UPDATING, "다운로드 엔진 최신 버전 확인 중…")
+        set(State.UPDATING, "최신 상태로 맞추는 중…")
         return try {
             val st = YoutubeDL.getInstance()
                 .updateYoutubeDL(ctx.applicationContext, YoutubeDL.UpdateChannel.STABLE)

@@ -21,6 +21,60 @@
         android:progressTint="@color/brand"
         android:visibility="gone" />
 
+    <!-- 인터넷이 없을 때 -->
+    <LinearLayout
+        android:id="@+id/offlineBox"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#0F0F0F"
+        android:clickable="true"
+        android:focusable="true"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <ImageView
+            android:layout_width="72dp"
+            android:layout_height="72dp"
+            android:contentDescription="@null"
+            android:src="@drawable/ic_offline"
+            app:tint="#80FFFFFF" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="인터넷에 연결돼 있지 않아요"
+            android:textColor="#FFFFFF"
+            android:textSize="19sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:layout_marginBottom="20dp"
+            android:text="저장한 영상은 지금도 볼 수 있어요"
+            android:textColor="#B3FFFFFF"
+            android:textSize="15sp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/offlineLibrary"
+            android:layout_width="220dp"
+            android:layout_height="wrap_content"
+            android:text="저장한 영상 보기"
+            android:textColor="#FFFFFF"
+            app:backgroundTint="@color/brand" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/offlineRetry"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="220dp"
+            android:layout_height="wrap_content"
+            android:text="다시 시도"
+            android:textColor="#FFFFFF" />
+    </LinearLayout>
+
     <!-- 화면 아래쪽: 메뉴 버튼 + "이 영상 저장할까요?" 카드 -->
     <LinearLayout
         android:id="@+id/bottomArea"
@@ -32,17 +86,37 @@
         android:paddingStart="12dp"
         android:paddingEnd="12dp">
 
-        <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
-            android:id="@+id/fab"
+        <LinearLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="end"
             android:layout_marginBottom="10dp"
-            android:text="저장 메뉴"
-            android:textColor="#FFFFFF"
-            app:backgroundTint="@color/brand"
-            app:icon="@drawable/ic_download"
-            app:iconTint="#FFFFFF" />
+            android:clipChildren="false"
+            android:clipToPadding="false"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
+                android:id="@+id/fabLibrary"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="저장한 영상"
+                android:textColor="#FFFFFF"
+                app:backgroundTint="#FF2B2B2B"
+                app:icon="@drawable/ic_library"
+                app:iconTint="#FFFFFF" />
+
+            <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
+                android:id="@+id/fab"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:text="저장 메뉴"
+                android:textColor="#FFFFFF"
+                app:backgroundTint="@color/brand"
+                app:icon="@drawable/ic_download"
+                app:iconTint="#FFFFFF" />
+        </LinearLayout>
 
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/saveCard"
@@ -92,6 +166,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
                     android:ellipsize="end"
+                    android:lineSpacingExtra="2dp"
                     android:maxLines="2"
                     android:textColor="@color/card_sub"
                     android:textSize="14sp" />
@@ -121,6 +196,7 @@
                         android:textColor="#FFFFFF"
                         app:backgroundTint="@color/brand"
                         app:icon="@drawable/ic_download"
+                        app:iconGravity="textStart"
                         app:iconTint="#FFFFFF" />
 
                     <com.google.android.material.button.MaterialButton
@@ -130,7 +206,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginStart="8dp"
                         android:layout_weight="1"
-                        android:text="옵션"
+                        android:text="저장 메뉴"
                         android:textColor="#FFFFFF"
                         app:strokeColor="@color/card_sub" />
                 </LinearLayout>

@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="20dp"
+        android:paddingTop="8dp"
+        android:paddingEnd="20dp"
+        android:paddingBottom="28dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="보기 설정"
+            android:textAppearance="?attr/textAppearanceTitleLarge"
+            android:textStyle="bold" />
+
+        <TextView
+            style="@style/SectionTitle"
+            android:text="재생" />
+
+        <com.google.android.material.materialswitch.MaterialSwitch
+            android:id="@+id/swAutoNext"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="영상이 끝나면 다음 영상 자동 재생" />
+
+        <com.google.android.material.materialswitch.MaterialSwitch
+            android:id="@+id/swPip"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="보다가 홈으로 나가면 작은 창으로 계속 보기" />
+
+        <com.google.android.material.materialswitch.MaterialSwitch
+            android:id="@+id/swKeep"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="화면을 꺼도 영상 소리 계속 듣기" />
+
+        <TextView
+            style="@style/SectionTitle"
+            android:text="다 본 영상 자동으로 지우기" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="저장 공간이 저절로 정리돼요. 즐겨찾기한 영상은 지우지 않아요."
+            android:textAppearance="?attr/textAppearanceBodySmall" />
+
+        <com.google.android.material.chip.ChipGroup
+            android:id="@+id/autoDelete"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:selectionRequired="true"
+            app:singleSelection="true">
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/delNever"
+                style="@style/PickChip"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="안 지움" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/delNow"
+                style="@style/PickChip"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="다 보면 바로" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/delDay"
+                style="@style/PickChip"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="하루 뒤" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/delWeek"
+                style="@style/PickChip"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="일주일 뒤" />
+        </com.google.android.material.chip.ChipGroup>
+
+        <TextView
+            style="@style/SectionTitle"
+            android:text="저장 위치" />
+
+        <TextView
+            android:id="@+id/whereText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:lineSpacingExtra="3dp"
+            android:textAppearance="?attr/textAppearanceBodyMedium" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnImport"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="전에 받은 영상 가져오기" />
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

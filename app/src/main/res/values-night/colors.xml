@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ui_surface">#0F0F0F</color>
+    <color name="ui_text">#F1F1F1</color>
+    <color name="ui_sub">#AAAAAA</color>
+    <color name="ui_variant">#272727</color>
+    <color name="ui_line">#4A4A4A</color>
+    <color name="ui_c0">#0A0A0A</color>
+    <color name="ui_c1">#1A1A1A</color>
+    <color name="ui_c2">#1F1F1F</color>
+    <color name="ui_c3">#272727</color>
+    <color name="ui_c4">#303030</color>
+    <color name="ui_tonal">#2E2E2E</color>
+    <color name="ui_tonal_text">#F1F1F1</color>
+</resources>

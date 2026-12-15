@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- [다른 앱으로 열기]·[공유]로 넘겨줄 수 있는 폴더: 앱이 저장한 영상만 -->
+<paths>
+    <external-path
+        name="saved"
+        path="Download/" />
+    <external-files-path
+        name="saved_private"
+        path="." />
+</paths>

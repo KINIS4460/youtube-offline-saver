@@ -4,13 +4,26 @@
         <item name="colorPrimary">@color/brand</item>
         <item name="colorOnPrimary">#FFFFFF</item>
         <item name="colorSecondary">@color/brand</item>
+        <item name="colorSecondaryContainer">@color/ui_tonal</item>
+        <item name="colorOnSecondaryContainer">@color/ui_tonal_text</item>
+        <item name="colorSurface">@color/ui_surface</item>
+        <item name="android:colorBackground">@color/ui_surface</item>
+        <item name="colorOnSurface">@color/ui_text</item>
+        <item name="colorOnBackground">@color/ui_text</item>
+        <item name="colorSurfaceVariant">@color/ui_variant</item>
+        <item name="colorOnSurfaceVariant">@color/ui_sub</item>
+        <item name="colorOutline">@color/ui_line</item>
+        <item name="colorOutlineVariant">@color/ui_line</item>
+        <item name="colorSurfaceContainerLowest">@color/ui_c0</item>
+        <item name="colorSurfaceContainerLow">@color/ui_c1</item>
+        <item name="colorSurfaceContainer">@color/ui_c2</item>
+        <item name="colorSurfaceContainerHigh">@color/ui_c3</item>
+        <item name="colorSurfaceContainerHighest">@color/ui_c4</item>
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:navigationBarColor">@android:color/transparent</item>
     </style>
 
-    <style name="Theme.YtSaver.Player" parent="Theme.Material3.Dark.NoActionBar">
+    <style name="Theme.YtSaver.Player">
         <item name="android:windowBackground">@android:color/black</item>
-        <item name="android:statusBarColor">@android:color/black</item>
-        <item name="android:navigationBarColor">@android:color/black</item>
     </style>
 </resources>

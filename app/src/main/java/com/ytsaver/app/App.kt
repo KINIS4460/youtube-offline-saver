@@ -4,14 +4,18 @@ import android.app.Application
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
 
 class App : Application() {
     override fun onCreate() {
         super.onCreate()
         Library.load(this)
-        DownloadManager.load(this)
         Watched.load(this)
+        History.load(this)
+        DownloadManager.load(this)
+        Importer.checkFirstRun(this)
         Engine.warmUp(this)
+        scope.launch { Housekeeping.onAppStart(this@App) }
     }
 
     companion object {
