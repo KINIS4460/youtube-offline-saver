@@ -19,6 +19,12 @@
 </tr>
 </table>
 
+## 영상으로 보기
+
+[![비행기에서 와이파이 없이 유튜브 보는 방법, 35초 영상](docs/video.jpg)](https://youtu.be/z1JcJrSf5qM)
+
+그림을 누르면 유튜브에서 35초짜리 영상이 열립니다.
+
 ## 설치
 
 1. 폰에서 **[앱 받기](https://github.com/KINIS4460/youtube-offline-saver/releases/latest/download/youtube-saver.apk)** 를 누릅니다. (63MB, 안드로이드 7.0 이상)
